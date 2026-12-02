@@ -8,7 +8,7 @@
 
 FROM node:24
 WORKDIR /app
-COPY package8.json ./
+COPY package.json ./
 RUN npm install
 COPY . .
 EXPOSE 3000
