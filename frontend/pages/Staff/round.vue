@@ -129,6 +129,7 @@ function validate(){
     if(!f.day_out)error.value.day_out = 'กรุณากรอกวันที่ปิดรอบการประเมิน'
     if(!f.round_sys)error.value.round_sys = 'กรุณากรอกรอบการประเมิน'
     if(!f.year_sys)error.value.year_sys = 'กรุณากรอกปีการประเมิน'
+    if(!f.status_sys)error.value.status_sys = 'กรุณาเลือกสถานะรอบการประเมิน'
 
     return Object.keys(error.value).length === 0
 }
