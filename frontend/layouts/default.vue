@@ -54,7 +54,7 @@ const logout = ()=>{
     if(!confirm('ท่านต้องการออกจากผู้รับการประเมิน')){
         return
     }
-    localStorage.getItem('token')
+    localStorage.removeItem('token')
     navigateTo('/',{replace:true})
 }
 
@@ -73,6 +73,7 @@ const roles: Record<string,[string,string][]> = {
         ['สถานะการประเมินของกรรมการประเมิน','/Staff/Status_commit'],
         ['เอกสารหรือคู่มือการประเมิน','/Staff/Document'],
         ['รายงานการประเมิน','/Staff/Report'],
+        ['การสำรองข้อมูล','/Staff/backup']
         // ['เอกสารหรือคู่มือการประเมิน','/Staff/'],
     ],
 

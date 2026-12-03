@@ -64,6 +64,9 @@ app.use('/api/Staff/status',status)
 const doc = require('./routes/Staff/doc')
 app.use('/api/Staff/doc',doc)
 
+const backup = require('./routes/Staff/backup')
+app.use('/api/Staff/backup',backup)
+
 //------------------------------------------------------------------eva-api-------------------------------------------------------------------\\
 const selfeva = require('./routes/Eva/selfeva')
 app.use('/api/Eva/selfeva',selfeva)

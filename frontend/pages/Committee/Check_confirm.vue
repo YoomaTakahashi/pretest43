@@ -34,13 +34,13 @@
                                         </td>
                                         <td>
                                             <center>
-                                                <v-btn rounded="circle" class="ma-1" icon="mdi-magnify" variant="tonal" color="info" @click="check(items.id_eva)"></v-btn>
+                                                <v-btn rounded="circle" class="ma-1" icon="mdi-magnify" variant="tonal" color="info" size="small" @click="check(items.id_eva)"></v-btn>
                                             </center>
                                         </td>
                                         <td>
                                             <center>
-                                                <v-btn v-if="!items.signature" rounded="circle" class="ma-1" icon="mdi-pen" variant="tonal" color="info" @click="go(items.id_eva)"></v-btn>
-                                                <v-btn v-else rounded="circle" class="ma-1" icon="mdi-eye" variant="tonal" color="green" @click="go(items.id_eva)"></v-btn>
+                                                <v-btn v-if="!items.signature" rounded="circle" class="ma-1" icon="mdi-pen" size="small" variant="tonal" color="info" @click="go(items.id_eva)"></v-btn>
+                                                <v-btn v-else rounded="circle" class="ma-1" icon="mdi-eye" variant="tonal" size="small" color="green" @click="go(items.id_eva)"></v-btn>
                                             </center>
                                         </td>
                                     </tr>

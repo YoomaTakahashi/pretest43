@@ -33,7 +33,7 @@
                                         </td>
                                         <td>
                                             <center>
-                                                <v-btn rounded="circle" class="ma-1" icon="mdi-pen" variant="tonal" color="info" @click="go(items.id_eva)"></v-btn>
+                                                <v-btn rounded="circle" class="ma-1" icon="mdi-pen" variant="tonal" color="info" size="small" @click="go(items.id_eva)"></v-btn>
                                             </center>
                                         </td>
                                     </tr>

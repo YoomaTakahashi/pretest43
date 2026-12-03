@@ -37,7 +37,7 @@
                                         </td>
                                         <td>
                                             <center>
-                                                <v-btn rounded="circle" class="ma-1" icon="mdi-eye" variant="tonal" color="info" @click="go(items.id_eva)"></v-btn>
+                                                <v-btn rounded="circle" class="ma-1" icon="mdi-eye" variant="tonal" size="small" color="info" @click="go(items.id_eva)"></v-btn>
                                             </center>
                                         </td>
                                     </tr>

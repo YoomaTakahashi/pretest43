@@ -34,7 +34,7 @@ router.get('/staff',verifyToken,requireRole('ฝ่ายบุคลากร')
             box:[
                 {title:'ฝ่ายบุคลากร',value:staff.total || 0,color:'#647687',icon:'mdi-account-tie'},
                 {title:'ผู้รับการประเมินผล',value:eva.total || 0,color:'#4453ae',icon:'mdi-account-school'},
-                {title:'กรรมการประเมิน',value:eva.total || 0,color:'#007fff',icon:'mdi-account-star'},
+                {title:'กรรมการประเมิน',value:commit.total || 0,color:'#007fff',icon:'mdi-account-star'},
             ],
             box2:[
                 {title:'แบบประเมินทั้งหมด',value:evaCount.total || 0,color:'#009488',icon:'mdi-file-document-multiple'},
