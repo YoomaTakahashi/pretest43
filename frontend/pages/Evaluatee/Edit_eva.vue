@@ -111,6 +111,21 @@ const saveMember = async()=>{
         
     }
 }
+
+const fetch = async()=>{
+    const token = localStorage.getItem('token')
+    // if(!token){
+    //     return navigateTo('/',{replace:true})
+    // }
+    try {
+        const res = await axios.get(`${eva}/edit_eva`,{headers:{Authorization:`Bearer ${token}`}})
+        form.value = res.data
+    } catch (error) {
+        console.error('Error get',error)
+    }
+}
+
+onMounted(fetch)
 </script>
 
 <style scoped>

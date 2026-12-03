@@ -105,10 +105,14 @@ const fetch = async()=>{
         user.value = res.data
     } catch (error) {
         console.error('Error get',error)
+        localStorage.removeItem('token')
+        navigateTo('/',{replace:true})
     }
 }
 
 onMounted(fetch)
+
+
 
 const bg = (role:string) =>{
     if(role === 'ฝ่ายบุคลากร')return '#647687'
