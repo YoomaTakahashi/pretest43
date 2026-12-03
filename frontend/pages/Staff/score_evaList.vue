@@ -1,6 +1,6 @@
 <template>
     <v-app class="bg-style">
-        <v-main class="d-flex align-center">
+        <v-main >
             <v-container>
                 <v-row justify="center" >
                     <v-col cols="12" md="12">
@@ -24,7 +24,7 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr v-for="(items,index) in result" :key="items.id_doc">
+                                    <tr v-for="(items,index) in result" :key="items.id_eva">
                                         <td class="text-center">{{ index+1 }}</td>
                                         <td class="text-center">{{ items.fname }} {{ items.lname }}</td>
                                         <td class="text-center">รอบการประเมินที่: {{ items.round_sys }} / ปี: {{ items.year_sys }}</td>

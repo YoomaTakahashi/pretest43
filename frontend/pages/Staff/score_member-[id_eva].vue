@@ -55,12 +55,12 @@
 
 <script setup lang="ts">
 import axios from 'axios';
-import { eva,api } from '~/API/base';
+import { eva,api, staff } from '~/API/base';
 
 const user = ref<any>({})
 const topics = ref<any>([])
 
-const id_eva = useRoute()
+const id_eva = useRoute().params.id_eva
 
 const view = (file:string)=>{
     const url = new URL (`/uploads/file_eva/${file}`,api).href
@@ -70,9 +70,9 @@ const view = (file:string)=>{
 const fetch = async()=>{
     const token = localStorage.getItem('token')
     try {
-        const res = await axios.get(`${eva}/selfeva/user`,{headers:{Authorization:`Bearer ${token}`}})
+        const res = await axios.get(`${staff}/score_member/user/${id_eva}`,{headers:{Authorization:`Bearer ${token}`}})
         user.value  =  res.data
-        const res2 = await axios.get(`${eva}/score_member/topic`,{headers:{Authorization:`Bearer ${token}`}})
+        const res2 = await axios.get(`${staff}/score_member/topic/${id_eva}`,{headers:{Authorization:`Bearer ${token}`}})
         topics.value  =  res2.data
     } catch (error) {
         console.error('Error get',error)
