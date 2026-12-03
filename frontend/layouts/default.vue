@@ -9,7 +9,7 @@
             <v-btn variant="text" @click="logout" icon="mdi-logout"></v-btn>
         </v-app-bar>
 
-        <v-navigation-drawer app color="#404040" v-model="drawer" width="260" :temporary="isMobile" :permanent="!isMobile">
+        <v-navigation-drawer class="no-p" app color="#404040" v-model="drawer" width="260" :temporary="isMobile" :permanent="!isMobile">
             <v-list density="comfortable">
                 <v-list-item >
                     <v-list-item-title class="font-weight-bold">NTC EVALUATION SYSTEM</v-list-item-title>
@@ -31,7 +31,7 @@
 
         </v-navigation-drawer>
 
-        <v-main>
+        <v-main class="print-full">
             <v-container fluid class="py-2">
                 <slot></slot>
             </v-container>
@@ -105,10 +105,14 @@ const fetch = async()=>{
         user.value = res.data
     } catch (error) {
         console.error('Error get',error)
+        localStorage.removeItem('token')
+        navigateTo('/',{replace:true})
     }
 }
 
 onMounted(fetch)
+
+
 
 const bg = (role:string) =>{
     if(role === 'ฝ่ายบุคลากร')return '#647687'
@@ -117,6 +121,43 @@ const bg = (role:string) =>{
 }
 </script>
 
-<style scoped>
+<style>
+@media print{
+    .v-main:has(.print-full){
+        padding: 0 !important;
+    }
 
+    .v-main:has(.print-full) > .v-container{
+        padding: 0 !important;
+    }
+
+    .print-full{
+        max-width: none !important;
+        padding: 0 !important;
+    }
+
+    .print-full .v-card{
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        width: 100% !important;
+    }
+
+    .print-full .v-table{
+        width: 100%;
+    }
+}
+    
+
+</style>
+
+<style scoped>
+@media print {
+    .v-app-bar,.v-btn,.no-p{
+        display: none !important;
+        margin: 0 !important;
+        margin-top: 0 !important;
+        padding: 0 !important;
+        width: 0 !important;
+    }
+}
 </style>

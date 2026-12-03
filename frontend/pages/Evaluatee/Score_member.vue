@@ -48,7 +48,7 @@
         <v-alert v-else-if="user.status_eva === 1" type="warning" color="warning" variant="tonal" rounded="lg">ยังไม่ได้ประเมินตนเอง</v-alert>
         <v-alert v-else type="error" variant="tonal" rounded="lg">ไม่มีแบบประเมิน</v-alert>
         <div class="text-center mt-4" v-if="user.status_eva === 2 || user.status_eva === 3">
-                <v-btn color="blue-grey" variant="outlined" prepend-icon="mdi-arrow-left" to="/Evaluatee/Check_score">ย้อนหลับ</v-btn>    
+                <v-btn color="blue-grey" variant="outlined" prepend-icon="mdi-arrow-left" to="/Evaluatee/Check_score">ย้อนกลับ</v-btn>    
         </div>
     </v-container>
 </template>

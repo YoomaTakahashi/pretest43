@@ -7,8 +7,8 @@ const router = express.Router()
 
 router.post('/save',verifyToken,requireRole('ฝ่ายบุคลากร'),async (req,res) => {
     try {
-        const {id_topic,name_indicate,detail_indicate,point_indicat,check_indicate} = req.body
-        const [rows] = await db.query(`insert into tb_indicate(id_topic,name_indicate,detail_indicate,point_indicat,check_indicate) values(?,?,?,?,?)`,[id_topic,name_indicate,detail_indicate,point_indicat,check_indicate])
+        const {id_topic,name_indicate,detail_indicate,point_indicate,check_indicate} = req.body
+        const [rows] = await db.query(`insert into tb_indicate(id_topic,name_indicate,detail_indicate,point_indicate,check_indicate) values(?,?,?,?,?)`,[id_topic,name_indicate,detail_indicate,point_indicate,check_indicate])
         res.json({rows,message:"save success"})
     } catch (error) {
         console.error("error save",error);
@@ -19,8 +19,8 @@ router.post('/save',verifyToken,requireRole('ฝ่ายบุคลากร')
 router.put('/update/:id_indicate',verifyToken,requireRole('ฝ่ายบุคลากร'),async (req,res) => {
     try {
         const {id_indicate} = req.params
-        const {id_topic,name_indicate,detail_indicate,point_indicat,check_indicate} = req.body
-        const [rows] = await db.query(`update tb_indicate set id_topic=?,name_indicate=?,detail_indicate=?,point_indicat=?,check_indicate=? where id_indicate = ?`,[id_topic,name_indicate,detail_indicate,point_indicat,check_indicate,id_indicate])
+        const {id_topic,name_indicate,detail_indicate,point_indicate,check_indicate} = req.body
+        const [rows] = await db.query(`update tb_indicate set id_topic=?,name_indicate=?,detail_indicate=?,point_indicate=?,check_indicate=? where id_indicate = ?`,[id_topic,name_indicate,detail_indicate,point_indicate,check_indicate,id_indicate])
         res.json({rows,message:"update success"})
         
     } catch (error) {

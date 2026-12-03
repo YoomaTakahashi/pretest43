@@ -8,8 +8,10 @@
 
                         <v-card rounded="xl" elevation="3">
                             <v-card-title>
-                                <v-avatar color="#647687" :icon="form.id_sys ? 'mdi-pencil':'mdi-plus'" class="mx-2"></v-avatar>
-                                <div class="text-title-large font-weight-bold">{{ form.id_sys ? 'แก้ไขข้อมูลรอบการประเมิน':'เพิ่มข้อมูลรอบการประเมิน' }}</div>
+                                <div class="d-flex align-center">
+                                    <v-avatar color="#647687" :icon="form.id_sys ? 'mdi-pencil':'mdi-plus'" class="mx-2"></v-avatar>
+                                    <div class="text-title-large font-weight-bold">{{ form.id_sys ? 'แก้ไขข้อมูลรอบการประเมิน':'เพิ่มข้อมูลรอบการประเมิน' }}</div>
+                                </div>
                             </v-card-title>
                             <v-card-text>
                                 <v-form class="mt-3" @submit.prevent="saveMember">
@@ -26,7 +28,7 @@
                                         <v-col cols="12" md="6">
                                             <v-text-field label="ปีการประเมิน" v-model="form.year_sys" :error-messages="error.year_sys" variant="outlined" rounded="lg" type="number"></v-text-field>
                                         </v-col>
-                                        <v-col cols="12" md="6">
+                                        <v-col cols="12" md="12">
                                             <v-select label="สถานะรอบการประเมิน" v-model="form.status_sys" :error-messages="error.status_sys" variant="outlined" rounded="lg" :items="[{title:'เปิดการประเมิน',value:'y'},{title:'ปิดการประเมิน',value:'n'}]"></v-select>
                                         </v-col>
                                     </v-row>
@@ -75,7 +77,7 @@
                                         </td>
                                     </tr>
                                     <tr>
-                                        <td colspan="12" class="text-center text-body-medium text-medium-emphasis" v-if="result.length">ไม่พบข้อมูล</td>
+                                        <td colspan="12" class="text-center text-body-medium text-medium-emphasis" v-if="result.length === 0">ไม่พบข้อมูล</td>
                                     </tr>
                                 </tbody>
                             </v-table>
@@ -180,10 +182,10 @@ const edit = async(item:any)=>{
 }
 
 
-const del = async(id_indicate:number)=>{
+const del = async(id_sys:number)=>{
     if(!confirm('ต้องการลบข้อมูลชุดนี้ใช่หรือไม่'))return
     try {
-        await axios.delete(`${staff}/indicate/delete/${id_indicate}`,{headers:{Authorization:`Bearer ${token}`}})
+        await axios.delete(`${staff}/system/delete/${id_sys}`,{headers:{Authorization:`Bearer ${token}`}})
         await fetch()
         await reset()
     } catch (error) {

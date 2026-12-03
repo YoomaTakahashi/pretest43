@@ -8,8 +8,11 @@
 
                         <v-card rounded="xl" elevation="3">
                             <v-card-title>
-                                <v-avatar color="#647687" :icon="form.id_indicate ? 'mdi-pencil':'mdi-plus'" class="mx-2"></v-avatar>
-                                <div class="text-title-large font-weight-bold">{{ form.id_indicate ? 'แก้ไขข้อมูลตัวชี้วัดการประเมิน':'เพิ่มข้อมูลตัวชี้วัดการประเมิน' }}</div>
+                                <div class="d-flex align-center">
+                                    <v-avatar color="#647687" :icon="form.id_indicate ? 'mdi-pencil':'mdi-plus'" class="mx-2"></v-avatar>
+                                    <div class="text-title-large font-weight-bold">{{ form.id_indicate ? 'แก้ไขข้อมูลตัวชี้วัดการประเมิน':'เพิ่มข้อมูลตัวชี้วัดการประเมิน' }}</div>
+                                </div>
+                                
                             </v-card-title>
                             <v-card-text>
                                 <v-form class="mt-3" @submit.prevent="saveMember">
@@ -20,7 +23,7 @@
                                         <v-col cols="12" md="6">
                                             <v-text-field label="ชื่อตัวชี้วัด" v-model="form.name_indicate" :error-messages="error.name_indicate" variant="outlined" rounded="lg" ></v-text-field>
                                         </v-col>
-                                        <v-col cols="12" md="6">
+                                        <v-col cols="12" md="12">
                                             <v-textarea label="รายละเอียดตัวชี้วัด" v-model="form.detail_indicate" :error-messages="error.detail_indicate" variant="outlined" rounded="lg" rows="3"></v-textarea>
                                         </v-col>
                                         <v-col cols="12" md="6">
@@ -66,7 +69,7 @@
                                         <td class="text-center">{{ items.name_indicate }}</td>
                                         <td class="text-center">{{ items.detail_indicate || '-' }}</td>
                                         <td class="text-center">{{ items.point_indicate }}</td>
-                                        <td class="text-center">{{ items.check_indicate === 'y' ? 'มี (ตัวเลือกแบบ select)':'ไม่มี (ผู้ใช้ทำการกรอกเอง)' }}</td>
+                                        <td class="text-center">{{ items.check_indicate === 'y' ? 'มี (ตัวเลือกแบบ select)':'ไม่มี (ผู้ใช้ทำการกรอกข้อมูลเอง)' }}</td>
                                         <td>
                                             <center>
                                                 <v-btn rounded="circle" class="ma-1" size="small" icon="mdi-pencil" variant="tonal" color="warning" @click="edit(items)"></v-btn>
@@ -75,7 +78,7 @@
                                         </td>
                                     </tr>
                                     <tr>
-                                        <td colspan="12" class="text-center text-body-medium text-medium-emphasis" v-if="result.length">ไม่พบข้อมูล</td>
+                                        <td colspan="12" class="text-center text-body-medium text-medium-emphasis" v-if="result.length === 0">ไม่พบข้อมูล</td>
                                     </tr>
                                 </tbody>
                             </v-table>

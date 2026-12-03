@@ -8,8 +8,11 @@
 
                         <v-card rounded="xl" elevation="3">
                             <v-card-title>
-                                <v-avatar color="#647687" :icon="form.id_eva ? 'mdi-pencil':'mdi-plus'" class="mx-2"></v-avatar>
-                                <div class="text-title-large font-weight-bold">{{ form.id_eva ? 'แก้ไขข้อมูลแบบประเมิน':'เพิ่มข้อมูลแบบประเมิน' }}</div>
+                                <div class="d-flex align-center">
+                                    <v-avatar color="#647687" :icon="form.id_eva ? 'mdi-pencil':'mdi-plus'" class="mx-2"></v-avatar>
+                                    <div class="text-title-large font-weight-bold">{{ form.id_eva ? 'แก้ไขข้อมูลแบบประเมิน':'เพิ่มข้อมูลแบบประเมิน' }}</div>
+                                </div>
+                                
                             </v-card-title>
                             <v-card-text>
                                 <v-form class="mt-3" @submit.prevent="saveMember">
@@ -20,7 +23,7 @@
                                         <v-col cols="12" md="6">
                                             <v-select label="รอบการประเมิน" v-model="form.id_sys" :error-messages="error.id_sys" variant="outlined" rounded="lg" :items="round.map((t)=>({title:`รอบการประเมินที่: ${t.round_sys} / ปี: ${t.year_sys}`,value:t.id_sys}))"></v-select>
                                         </v-col>
-                                        <v-col cols="12" md="6">
+                                        <v-col cols="12" md="12">
                                             <v-text-field label="วันที่ออกแบบประเมิน" v-model="form.day_eva" :error-messages="error.day_eva" variant="outlined" rounded="lg" type="date"></v-text-field>
                                         </v-col>
                                     </v-row>
@@ -59,7 +62,7 @@
                                         <td class="text-center">รอบการประเมินที่: {{ items.round_sys }} / ปี: {{ items.year_sys }}</td>
                                         <td class="text-center">{{ formatDate(items.day_eva) }}</td>
                                         <td class="text-center">
-                                            <v-btn rounded="circle" class="ma-1" icon="mdi-account-plus" variant="tonal" color="success" @click="go(items.id_eva)"></v-btn>
+                                            <v-btn rounded="circle" class="ma-1" icon="mdi-account-plus" size="small" variant="tonal" color="success" @click="go(items.id_eva)"></v-btn>
                                         </td>
                                         <td>
                                             <center>
@@ -69,7 +72,7 @@
                                         </td>
                                     </tr>
                                     <tr>
-                                        <td colspan="12" class="text-center text-body-medium text-medium-emphasis" v-if="result.length">ไม่พบข้อมูล</td>
+                                        <td colspan="12" class="text-center text-body-medium text-medium-emphasis" v-if="result.length === 0">ไม่พบข้อมูล</td>
                                     </tr>
                                 </tbody>
                             </v-table>

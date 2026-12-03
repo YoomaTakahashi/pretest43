@@ -14,8 +14,10 @@
 
                         <v-card rounded="xl" elevation="3">
                             <v-card-title>
-                                <v-avatar color="#647687" icon="mdi-plus" class="mx-2"></v-avatar>
-                                <div class="text-title-large font-weight-bold">เพิ่มกรรมการ</div>
+                                <div class="d-flex align-center">
+                                    <v-avatar color="#647687" icon="mdi-plus" class="mx-2"></v-avatar>
+                                    <div class="text-title-large font-weight-bold">เพิ่มกรรมการ</div>
+                                </div>
                             </v-card-title>
                             <v-card-text>
                                 <v-form class="mt-3" @submit.prevent="saveMember">

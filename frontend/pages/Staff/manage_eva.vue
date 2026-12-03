@@ -6,12 +6,15 @@
                     <v-col cols="12" md="12">
                         <page-header title="จัดการผู้รับการประเมิน" subtitle="จัดการข้อมูลผู้รับการประเมิน" icon="mdi-account-school"></page-header>
 
-                        <v-alert v-if="danger" type="error" density="compact">{{ danger }}</v-alert>
+                        <v-alert v-if="danger" type="error" density="compact" variant="tonal" class="my-3">{{ danger }}</v-alert>
 
                         <v-card rounded="xl" elevation="3">
                             <v-card-title>
-                                <v-avatar color="#647687" :icon="form.id_member ? 'mdi-pencil':'mdi-plus'" class="mx-2"></v-avatar>
-                                <div class="text-title-large font-weight-bold">{{ form.id_member ? 'แก้ไขข้อมูลผู้รับการประเมินผล':'เพิ่มข้อมูลผู้รับการประเมินผล' }}</div>
+                                <div class="d-flex align-center">
+                                    <v-avatar color="#647687" :icon="form.id_member ? 'mdi-pencil':'mdi-plus'" class="mx-2"></v-avatar>
+                                    <div class="text-title-large font-weight-bold">{{ form.id_member ? 'แก้ไขข้อมูลผู้รับการประเมินผล':'เพิ่มข้อมูลผู้รับการประเมินผล' }}</div>
+                                </div>
+                                
                             </v-card-title>
                             <v-card-text>
                                 <v-form class="mt-3" @submit.prevent="saveMember">
@@ -59,6 +62,7 @@
                                         <th class="text-center">ชื่อ-สกุล</th>
                                         <th class="text-center">อีเมล</th>
                                         <th class="text-center">ชื่อผู้ใช้</th>
+                                        <th class="text-center">สถานะการเปลียนรหัสผ่าน</th>
                                         <th class="text-center">จัดการ</th>
                                     </tr>
                                 </thead>
@@ -68,6 +72,9 @@
                                         <td class="text-center">{{ items.fname }} {{ items.lname }}</td>
                                         <td class="text-center">{{ items.email }}</td>
                                         <td class="text-center">{{ items.username }}</td>
+                                        <td class="text-center">
+                                            <v-btn class="ma-1" rounded="circle" :icon="icon(items.statusPw)" variant="tonal" :color="bg(items.statusPw)" size="small"></v-btn>
+                                        </td>
                                         <td>
                                             <center>
                                                 <v-btn rounded="circle" class="ma-1" icon="mdi-lock-reset" variant="tonal" color="info" size="small" @click="rePw(items)"></v-btn>
@@ -77,7 +84,7 @@
                                         </td>
                                     </tr>
                                     <tr>
-                                        <td colspan="12" class="text-center text-body-medium text-medium-emphasis" v-if="result.length">ไม่พบข้อมูล</td>
+                                        <td colspan="12" class="text-center text-body-medium text-medium-emphasis" v-if="result.length === 0">ไม่พบข้อมูล</td>
                                     </tr>
                                 </tbody>
                             </v-table>
@@ -133,7 +140,7 @@ function validate(){
 
     if(!f.fname.trim())error.value.fname = 'กรุณากรอกชื่อ'
     if(!f.lname.trim())error.value.lname = 'กรุณากรอกนามสกุล'
-
+    if(!f.role.trim())error.value.role = 'กรุณาเลือกประเภทสมาชิก'
     if(!f.email.trim())error.value.email = 'กรุณากรอกอีเมล'
     else if(!emailRegex.test(f.email.trim()))error.value.email = 'กรุณากรอกอีเมลให้ถูกต้อง'
 
@@ -217,6 +224,8 @@ const rePw = async(item:any)=>{
     try {
         const res = await axios.put(`${staff}/member/resetPw/${item.id_member}`,{},{headers:{Authorization:`Bearer ${token}`}})
         alert(`รีเซ็ตรหัสผ่านของ ${item.fname} ${item.lname} สำเร็จ รหัสผ่านชั่วคราวคือ ${res.data.tempPw}`)
+        await reset()
+        await fetch()
     } catch (error) {
         console.error("error resetPw",error);
         
@@ -233,6 +242,16 @@ const del = async(id_member:number)=>{
         console.error("error delete",error);
         
     }
+}
+
+const bg = (status)=>{
+    if(status === 'n')return 'error'
+    if(status === 'y')return 'success'
+}
+
+const icon = (status)=>{
+    if(status === 'n')return 'mdi-close-circle'
+    if(status === 'y')return 'mdi-check-circle'
 }
 
 onMounted(fetch)

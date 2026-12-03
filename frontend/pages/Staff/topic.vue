@@ -8,8 +8,11 @@
 
                         <v-card rounded="xl" elevation="3">
                             <v-card-title>
-                                <v-avatar color="#647687" :icon="form.id_topic ? 'mdi-pencil':'mdi-plus'" class="mx-2"></v-avatar>
-                                <div class="text-title-large font-weight-bold">{{ form.id_topic ? 'แก้ไขข้อมูลหัวข้อการประเมิน':'เพิ่มข้อมูลหัวข้อการประเมิน' }}</div>
+                                <div class="d-flex align-center">
+                                    <v-avatar color="#647687" :icon="form.id_topic ? 'mdi-pencil':'mdi-plus'" class="mx-2"></v-avatar>
+                                    <div class="text-title-large font-weight-bold">{{ form.id_topic ? 'แก้ไขข้อมูลหัวข้อการประเมิน':'เพิ่มข้อมูลหัวข้อการประเมิน' }}</div>
+                                </div>
+                                
                             </v-card-title>
                             <v-card-text>
                                 <v-form class="mt-3" @submit.prevent="saveMember">
@@ -55,7 +58,7 @@
                                         </td>
                                     </tr>
                                     <tr>
-                                        <td colspan="12" class="text-center text-body-medium text-medium-emphasis" v-if="result.length">ไม่พบข้อมูล</td>
+                                        <td colspan="12" class="text-center text-body-medium text-medium-emphasis" v-if="result.length === 0">ไม่พบข้อมูล</td>
                                     </tr>
                                 </tbody>
                             </v-table>

@@ -5,6 +5,7 @@ const {verifyToken,requireRole} = require('../../Middleware/authmiddleware')
 const crypto = require('crypto')
 const router = express.Router()
 
+//เพิ่มหัวข้อการประเมิน
 router.post('/save',verifyToken,requireRole('ฝ่ายบุคลากร'),async (req,res) => {
     try {
         const {name_topic} = req.body
@@ -16,6 +17,7 @@ router.post('/save',verifyToken,requireRole('ฝ่ายบุคลากร')
     }
 })
 
+//แก้ไขหัวข้อการประเมิน
 router.put('/update/:id_topic',verifyToken,requireRole('ฝ่ายบุคลากร'),async (req,res) => {
     try {
         const {id_topic} = req.params
@@ -29,7 +31,7 @@ router.put('/update/:id_topic',verifyToken,requireRole('ฝ่ายบุคล
     }
 })
 
-
+//ลบหัวข้อการประเมิน
 router.delete('/delete/:id_topic',verifyToken,requireRole('ฝ่ายบุคลากร'),async (req,res) => {
     try {
         const {id_topic} = req.params
@@ -42,7 +44,7 @@ router.delete('/delete/:id_topic',verifyToken,requireRole('ฝ่ายบุค
     }
 })
 
-
+//แสดงหัวข้อการประเมิน
 router.get('/show',verifyToken,requireRole('ฝ่ายบุคลากร'),async (req,res) => {
     try {
        

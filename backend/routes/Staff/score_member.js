@@ -6,6 +6,7 @@ const {verifyToken,requireRole} = require('../../Middleware/authmiddleware')
 router.get('/topic/:id_eva',verifyToken,requireRole('ฝ่ายบุคลากร'),async(req,res)=>{
     try {
         const {id_eva} = req.params
+        const [topics] = await db.query(`select * from tb_topic`)
         const [indicates] = await db.query(`select * from tb_indicate i,tb_evadetail d where d.id_indicate=i.id_indicate and status_eva in (1) and d.id_eva=?`,[id_eva])
         const result = topics.map(t=>({
             ...t, indicates:indicates.filter((i)=> i.id_topic === t.id_topic)

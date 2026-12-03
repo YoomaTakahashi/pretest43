@@ -12,23 +12,23 @@
                                         <v-img src="/img/logo.png" width="150" height="150"></v-img>
                                     </v-sheet>
                                 </div>
+                                <div class=" text-display-small font-weight-bold mb-1">
+                                    <span class="text-blue-grey-darken-3">วิทยาลัยเทคนิค</span><span class="text-red-lighten-2">น่าน</span>
+                                </div>
+                                <div class="text-body-medium text-medium-emphasis mb-4">ระบบประเมินบุคลากร ๐ NTC Evaluation System</div>
+                                <ClientOnly>
+                                    <v-chip variant="elevated" color="white" class="mb-3" size="x-large">
+                                        <v-icon icon="mdi-circle" size="15" color="success" class="blink mx-1"></v-icon>
+                                        <div class="text-title-large font-weight-bold mx-1">{{ time }}</div>
+                                        <div class="text-body-medium text-medium-emphasis  mx-1">{{ date }}</div>
+                                    </v-chip>
+                                </ClientOnly>
+                                <v-card rounded="xl" elevation="3" variant="outlined" color="#647687" class="bg-white pa-4 d-none d-md-block">
+                                    <v-list bg-color="transparent">
+                                        <v-list-item v-for="r in roles" :key="r.title" :title="r.title" :subtitle="r.detail" :prepend-icon="r.icon" class="text-black px-0"></v-list-item>
+                                    </v-list>
+                                </v-card>
                             </div>
-                            <div class="d-flex align-center text-display-small font-weight-bold mb-1">
-                                <span class="text-blue-grey-darken-3">วิทยาลัยเทคนิค</span><span class="text-red-lighten-2">น่าน</span>
-                            </div>
-                            <div class="text-body-medium text-medium-emphasis mb-4">ระบบประเมินบุคลากร ๐ NTC Evaluation System</div>
-                            <ClientOnly>
-                                <v-chip variant="elevated" color="white" class="mb-3" size="x-large">
-                                    <v-icon icon="mdi-circle" size="15" color="success" class="blink mx-1"></v-icon>
-                                    <div class="text-title-large font-weight-bold mx-1">{{ time }}</div>
-                                    <div class="text-body-medium text-medium-emphasis  mx-1">{{ date }}</div>
-                                </v-chip>
-                            </ClientOnly>
-                            <v-card rounded="xl" elevation="3" variant="outlined" color="#647687" class="bg-white pa-4">
-                                <v-list bg-color="transparent">
-                                    <v-list-item v-for="r in roles" :key="r.title" :title="r.title" :subtitle="r.detail" :prepend-icon="r.icon" class="text-black px-0"></v-list-item>
-                                </v-list>
-                            </v-card>
                         </div>
                     </v-col>
                     <v-col cols="12" sm="8" md="5" offset-md="1">
@@ -154,5 +154,72 @@ const login = async()=>{
 </script>
 
 <style scoped>
+.bg-style{
+    background: linear-gradient(135deg,white 0%,rgb(255, 236, 236) 30%,rgb(222, 243, 255) 70%);
+}
 
+.btn-style{
+    background: linear-gradient(135deg,rgb(255, 87, 87) 30%,rgb(255, 101, 135) 70%);
+}
+
+.btn-style:hover{
+    background: linear-gradient(135deg,rgb(255, 87, 87) 30%,rgb(255, 101, 135) 70%);
+    box-shadow: 0px 3px 10px 3px rgb(255, 124, 146);
+}
+
+.btn-style:active{
+    background: linear-gradient(135deg,rgb(255, 87, 87) 30%,rgb(255, 101, 135) 70%);
+    transform: scale(0.95);
+}
+
+.logo-float{
+    animation: float 2s linear infinite;
+}
+
+.blink{
+    animation: blink 1s linear infinite;
+}
+
+.shake{
+    animation: shake 0.4s ease-in-out;
+}
+
+.logo-box{
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 195px;
+    height: 195px;
+
+}
+
+.logo-ring{
+    position: absolute;
+    inset: 0;
+    border: 3px solid transparent;
+    border-radius: 50%;
+    border-bottom-color: rgb(255, 76, 76);
+    border-top-color: rgb(115, 204, 255);
+    animation: spin 2s linear infinite;
+}
+
+@keyframes spin{
+    to {transform: rotate(360deg);}
+}
+
+@keyframes blink{
+    to {opacity: 0.2;}
+}
+
+
+@keyframes float{
+    50% {transform: translateY(-6px);}
+    50% {transform: translateY(6px);}
+}
+
+@keyframes shake{
+    50% {transform: translateX(-6px);}
+    50% {transform: translateX(6px);}
+}
 </style>

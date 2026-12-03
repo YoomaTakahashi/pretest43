@@ -17,6 +17,7 @@ router.get('/commit/:id_eva',verifyToken,requireRole('ฝ่ายบุคล�
 router.get('/topic/:id_eva',verifyToken,requireRole('ฝ่ายบุคลากร'),async(req,res)=>{
     try {
         const {id_eva} = req.params
+        const [topics] = await db.query(`select * from tb_topic`)
         const [indicates] = await db.query(`select * from tb_indicate `)
         const result = topics.map(t=>({
             ...t, indicates:indicates.filter((i)=> i.id_topic === t.id_topic)

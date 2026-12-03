@@ -8,8 +8,11 @@
 
                         <v-card rounded="xl" elevation="3">
                             <v-card-title>
-                                <v-avatar color="#647687" icon="mdi-plus" class="mx-2"></v-avatar>
-                                <div class="text-title-large font-weight-bold">เพิ่มเอกสารหรือคู่มือการประเมิน</div>
+                                <div class="d-flex align-center">
+                                    <v-avatar color="#647687" icon="mdi-plus" class="mx-2"></v-avatar>
+                                    <div class="text-title-large font-weight-bold">เพิ่มเอกสารหรือคู่มือการประเมิน</div>
+                                </div>
+                                
                             </v-card-title>
                             <v-card-text>
                                 <v-form class="mt-3" @submit.prevent="saveMember">
@@ -54,7 +57,7 @@
                                         <td class="text-center">{{ items.name_doc }}</td>
                                         <td class="text-center">{{ formatDate(items.day_doc) }}</td>
                                         <td class="text-center">
-                                            <v-btn rounded="circle" class="ma-1" icon="mdi-magnify" variant="tonal" color="success" @click="view(items.file)"></v-btn>
+                                            <v-btn rounded="circle" class="ma-1" size="small" icon="mdi-magnify" variant="tonal" color="info" @click="view(items.file)"></v-btn>
                                         </td>
                                         <td>
                                             <center>
@@ -63,7 +66,7 @@
                                         </td>
                                     </tr>
                                     <tr>
-                                        <td colspan="12" class="text-center text-body-medium text-medium-emphasis" v-if="result.length">ไม่พบข้อมูล</td>
+                                        <td colspan="12" class="text-center text-body-medium text-medium-emphasis" v-if="result.length === 0">ไม่พบข้อมูล</td>
                                     </tr>
                                 </tbody>
                             </v-table>
@@ -100,7 +103,7 @@ function validate(){
 
     if(!name_doc.value.trim())error.value.name_doc = 'กรุณากรอกชื่อเอกสาร'
     if(!file.value)error.value.file = 'กรุณาเลือกไฟล์เอกสาร'
-    else if(file.value?.size)error.value.file = 'ไฟล์มีขนาดเกิน 10MB'
+    else if(file.value?.size > maxSize)error.value.file = 'ไฟล์มีขนาดเกิน 10MB'
 
     return Object.keys(error.value).length === 0
 }

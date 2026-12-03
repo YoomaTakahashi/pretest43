@@ -28,7 +28,7 @@
                                         <td class="text-center">{{ items.username }}</td>
                                     </tr>
                                     <tr>
-                                        <td colspan="12" class="text-center text-body-medium text-medium-emphasis" v-if="result.length">ไม่พบข้อมูล</td>
+                                        <td colspan="12" class="text-center text-body-medium text-medium-emphasis" v-if="result.length === 0">ไม่พบข้อมูล</td>
                                     </tr>
                                 </tbody>
                             </v-table>
@@ -107,5 +107,13 @@ onMounted(fetch)
 </style>
 
 <style scoped>
-
+@media print {
+    .v-app-bar,.v-btn,.no-p{
+        display: none !important;
+        margin: 0 !important;
+        margin-top: 0 !important;
+        padding: 0 !important;
+        width: 0 !important;
+    }
+}
 </style>

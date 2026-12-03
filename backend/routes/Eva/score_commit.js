@@ -20,7 +20,7 @@ router.get('/scores',verifyToken,requireRole('ผู้รับการปร�
         const [topics] = await db.query(`select * from tb_topic`)
         const [[evaRow]] = await db.query(`select * from tb_member m,tb_eva e,tb_system s where e.id_member=? and e.id_member=m.id_member and e.id_sys=s.id_sys order by e.id_eva desc`,[id_member])
         const id_eva = evaRow.id_eva
-        const [rows] = await db.query(`select * from tb_indicate i,tb_evadetail d where d.id_indicate=i.id_indicate and status_eva in (1) and d.id_eva=?`,[id_eva])
+        const [rows] = await db.query(`select * from tb_indicate i,tb_evadetail d where d.id_indicate=i.id_indicate and status_eva in (2,3,4) and d.id_eva=?`,[id_eva])
         const scores = {}
         rows.map(row=>{
             const id_indicate = row.id_indicate

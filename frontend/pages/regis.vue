@@ -86,7 +86,7 @@ function validate(){
 
     if(!f.fname.trim())error.value.fname = 'กรุณากรอกชื่อ'
     if(!f.lname.trim())error.value.lname = 'กรุณากรอกนามสกุล'
-
+    if(!f.role.trim())error.value.role = 'กรุณาเลือกประเภทสมาชิก'
     if(!f.email.trim())error.value.email = 'กรุณากรอกอีเมล'
     else if(!emailRegex.test(f.email.trim()))error.value.email = 'กรุณากรอกอีเมลให้ถูกต้อง'
 
@@ -119,5 +119,72 @@ const saveMember = async()=>{
 </script>
 
 <style scoped>
+.bg-style{
+    background: linear-gradient(135deg,white 0%,rgb(255, 236, 236) 30%,rgb(222, 243, 255) 70%);
+}
 
+.btn-style{
+    background: linear-gradient(135deg,rgb(255, 87, 87) 30%,rgb(255, 101, 135) 70%);
+}
+
+.btn-style:hover{
+    background: linear-gradient(135deg,rgb(255, 87, 87) 30%,rgb(255, 101, 135) 70%);
+    box-shadow: 0px 3px 10px 3px rgb(255, 124, 146);
+}
+
+.btn-style:active{
+    background: linear-gradient(135deg,rgb(255, 87, 87) 30%,rgb(255, 101, 135) 70%);
+    transform: scale(0.95);
+}
+
+.logo-float{
+    animation: float 2s linear infinite;
+}
+
+.blink{
+    animation: blink 1s linear infinite;
+}
+
+.shake{
+    animation: shake 0.4s ease-in-out;
+}
+
+.logo-box{
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 195px;
+    height: 195px;
+
+}
+
+.logo-ring{
+    position: absolute;
+    inset: 0;
+    border: 3px solid transparent;
+    border-radius: 50%;
+    border-bottom-color: rgb(255, 76, 76);
+    border-top-color: rgb(115, 204, 255);
+    animation: spin 2s linear infinite;
+}
+
+@keyframes spin{
+    to {transform: rotate(360deg);}
+}
+
+@keyframes blink{
+    to {opacity: 0.2;}
+}
+
+
+@keyframes float{
+    50% {transform: translateY(-6px);}
+    50% {transform: translateY(6px);}
+}
+
+@keyframes shake{
+    50% {transform: translateX(-6px);}
+    50% {transform: translateX(6px);}
+}
 </style>
