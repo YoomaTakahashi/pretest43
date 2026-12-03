@@ -122,5 +122,13 @@ const bg = (role:string) =>{
 </script>
 
 <style scoped>
-
+@media print {
+    .v-app-bar,.v-btn,.no-p{
+        display: none !important;
+        margin: 0 !important;
+        margin-top: 0 !important;
+        padding: 0 !important;
+        width: 0 !important;
+    }
+}
 </style>

@@ -20,6 +20,12 @@ app.use('/api/profile',profile)
 
 const auth = require('./routes/auth')
 app.use('/api/auth',auth)
+
+const docnoe = require('./routes/docnoe')
+app.use('/api/docnoe',docnoe)
+
+const dash = require('./routes/dash')
+app.use('/api/dash',dash)
 //------------------------------------------------------------------staff-api-------------------------------------------------------------------\\
 //------------------------------------------------------------------eva-api-------------------------------------------------------------------\\
 
@@ -34,6 +40,9 @@ app.use('/api/Eva/score_commit',score_commit)
 
 const edit_eva = require('./routes/Eva/edit_eva')
 app.use('/api/Eva/edit_eva',edit_eva)
+
+const table = require('./routes/Eva/table')
+app.use('/api/Eva/table',table)
 
 //------------------------------------------------------------------commit-api-------------------------------------------------------------------\\
 
