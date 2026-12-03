@@ -2,7 +2,7 @@
     <v-app class="bg-style">
         <v-main class="d-flex align-center">
             <v-container>
-                <v-row justify="center" align="center">
+                <v-row justify="center" >
                     <v-col cols="12" md="12">
                         <page-header title="จัดการผู้รับการประเมิน" subtitle="จัดการข้อมูลผู้รับการประเมิน" icon="mdi-account-school"></page-header>
 
