@@ -1,8 +1,8 @@
 <template>
     <v-app class="bg-style">
-        <v-main class="d-flex align-center">
+        <v-main >
             <v-container>
-                <v-row justify="center" align="center">
+                <v-row justify="center" >
                     <v-col cols="12" md="12">
                         <page-header title="จัดการแบบประเมิน" subtitle="จัดการข้อมูลแบบประเมิน" icon="mdi-file-document-edit"></page-header>
 

@@ -13,10 +13,15 @@ app.use(express.json())
 app.use(fileUp())
 app.use('/uploads',express.static(path.join(__dirname,'./uploads')))
 
+
+
+
+
 //------------------------------------------------------------------global-api-------------------------------------------------------------------\\
 
 const profile = require('./routes/profile')
 app.use('/api/profile',profile)
+
 
 const auth = require('./routes/auth')
 app.use('/api/auth',auth)
@@ -26,6 +31,8 @@ app.use('/api/docnoe',docnoe)
 
 const dash = require('./routes/dash')
 app.use('/api/dash',dash)
+
+
 //------------------------------------------------------------------staff-api-------------------------------------------------------------------\\
 //------------------------------------------------------------------eva-api-------------------------------------------------------------------\\
 
@@ -45,6 +52,7 @@ const table = require('./routes/Eva/table')
 app.use('/api/Eva/table',table)
 
 //------------------------------------------------------------------commit-api-------------------------------------------------------------------\\
+
 
 
 app.use((req,res)=> res.status(404).json({message:"Route Not Found"}))
