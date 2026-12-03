@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: mysql
--- Generation Time: Dec 03, 2026 at 03:13 AM
+-- Generation Time: Dec 03, 2026 at 04:14 AM
 -- Server version: 26.10.0
 -- PHP Version: 8.3.37
 
@@ -99,9 +99,9 @@ INSERT INTO `tb_indicate` (`id_indicate`, `id_topic`, `name_indicate`, `detail_i
 
 CREATE TABLE `tb_member` (
   `id_member` int NOT NULL,
-  `fname` int NOT NULL,
-  `lname` int NOT NULL,
-  `email` int NOT NULL,
+  `fname` varchar(100) NOT NULL,
+  `lname` varchar(100) NOT NULL,
+  `email` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
   `role` enum('ฝ่ายบุคลากร','ผู้รับการประเมินผล','กรรมการประเมิน') NOT NULL,
   `password` varchar(100) NOT NULL,
   `pic_user` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
