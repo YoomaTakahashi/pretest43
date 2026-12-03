@@ -26,7 +26,7 @@
                             </ClientOnly>
                             <v-card rounded="xl" elevation="3" variant="outlined" color="#647687" class="bg-white pa-4">
                                 <v-list bg-color="transparent">
-                                    <v-list-item v-for="r in roles" :key="r.title" :title="r.title" :subtitle="r.detail" :prepend-icon="r.icon"></v-list-item>
+                                    <v-list-item v-for="r in roles" :key="r.title" :title="r.title" :subtitle="r.detail" :prepend-icon="r.icon" class="text-black px-0"></v-list-item>
                                 </v-list>
                             </v-card>
                         </div>
@@ -113,6 +113,14 @@ onMounted(()=>{
 
 const time = computed(()=> now.value.toLocaleTimeString('th-TH'))
 const date = computed(()=> now.value.toLocaleDateString('th-TH',{weekday:'short',day:'numeric',month:'long',year:'numeric'}))
+
+const greeting = computed(()=>{
+    const h = now.value.getHours()
+    if(h < 12)return 'สวัสดีตอนเช้า'
+    if(h < 17)return 'สวัสดีตอนบ่าย'
+    if(h < 20)return 'สวัสดีตอนเย็น'
+    return 'สวัสดียามค่ำ'
+})
 
 onUnmounted(()=>clearInterval(timer))
 
