@@ -40,7 +40,7 @@
                         <!-- <td class="text-center"></td> -->
                         <td class="text-center">{{ items.round_sys }}</td>
                         <td class="text-center">
-                            <v-btn rounded="circle" class="ma-1" size="small" icon="mdi-magnify" variant="tonal" color="info" @click="view(items.file)"></v-btn>
+                            <v-btn class="ma-1" :prepend-icon="icon(items.status_eva)" variant="tonal" :color="bg(items.status_eva)" size="small">{{ items.status_eva === 1 ? 'รอการประเมินตนเอง':items.status_eva === 2 ? 'รอกรรมการประเมิน':'ประเมินสำเร็จ' }}</v-btn>
                         </td>
                         <td class="text-center">{{ items.year_sys }}</td>
                     </tr>
@@ -66,6 +66,17 @@ const cards =[
     {color:'error',icon:'mdi-clock-alert'},
 ]
 
+const bg = (status:any)=>{
+    if(status === 1)return 'error'
+    if(status === 2)return 'warning'
+    if(status === 3)return 'success'
+}
+
+const icon = (status:any)=>{
+    if(status === 1)return 'mdi-close-circle'
+    if(status === 2)return 'mdi-clock-alert'
+    if(status === 3)return 'mdi-check-circle'
+}
 const fetch = async()=>{
     const token = localStorage.getItem('token')
     try {

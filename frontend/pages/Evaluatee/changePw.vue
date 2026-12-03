@@ -34,9 +34,11 @@ const confirm = ref('')
 function validate(){
     error.value = {}
     if(!form.value.oldPw.trim())error.value.oldPw = 'กรุณากรอกรหัสผ่านเดิม'
+    // else if (form.value.oldPw)error.value
     
     if(!form.value.newPw.trim())error.value.newPw = 'กรุณากรอกรหัสผ่านใหม่'
     else if(form.value.newPw.trim().length < 6 )error.value.newPw = 'รหัสผ่านต้องยาวอย่างน้อย 6 ตัวอักษร'
+    else if(form.value.newPw.trim() === form.value.oldPw.trim())error.value.newPw = 'รหัสผ่านใหม่ซ้ำกับรหัสผ่านเดิม'
 
     if(!confirm.value.trim())error.value.confirm = 'กรุณายืนยันรหัสผ่าน'
     else if(form.value.newPw.trim() !== confirm.value.trim())error.value.confirm = 'รหัสผ่านไม่ตรงกัน'
