@@ -50,7 +50,7 @@
                                                 <!-- <td class="text-center">{{ formatDate(items.day_doc) }}</td> -->
                                                 <td>
                                                     <center>
-                                                        <v-btn rounded="circle" class="ma-1" icon="mdi-magnify" variant="tonal" color="success" @click="view(result.signature)"></v-btn>
+                                                        <v-btn rounded="circle" class="ma-1" icon="mdi-magnify" variant="tonal" color="info" size="small" @click="view(result.signature)"></v-btn>
                                                         <v-btn rounded="circle" class="ma-1" icon="mdi-delete" variant="tonal" color="error" size="small" @click="del()"></v-btn>
                                                     </center>
                                                 </td>
@@ -73,7 +73,7 @@
 
 <script setup lang="ts">
 import axios from 'axios'
-import { api, staff } from '~/API/base'
+import { api, staff,commit } from '~/API/base'
 import PageHeader from '~/components/PageHeader.vue'
 
 
@@ -94,7 +94,7 @@ function validate(){
     const maxSize = 10*1024*1024
 
     if(!file.value)error.value.file = 'กรุณาเลือกไฟล์เอกสาร'
-    else if(file.value?.size)error.value.file = 'ไฟล์มีขนาดเกิน 10MB'
+    else if(file.value?.size > maxSize)error.value.file = 'ไฟล์มีขนาดเกิน 10MB'
 
     return Object.keys(error.value).length === 0
 }

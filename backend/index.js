@@ -68,6 +68,9 @@ app.use('/api/Commit/score_commit3',score_commit3)
 const check = require('./routes/Commit/check')
 app.use('/api/Commit/check',check)
 
+const signature = require('./routes/Commit/signature')
+app.use('/api/Commit/signature',signature)
+
 app.use((req,res)=> res.status(404).json({message:"Route Not Found"}))
 app.listen(3001,()=>{
     console.log("Server Running on Port 3001");
