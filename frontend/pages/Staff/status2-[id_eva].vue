@@ -43,6 +43,9 @@
                         </v-card>
                     </v-col>
                 </v-row>
+                <div class="d-flex align-center mt-4 no-p justify-center">
+                    <v-btn class="text-center ma-2" color="#647687" variant="outlined" to="/Staff/status_commit" prepend-icon="mdi-arrow-left">ย้อนกลับ</v-btn>
+                </div>
             </v-container>
         </v-main>
     </v-app>

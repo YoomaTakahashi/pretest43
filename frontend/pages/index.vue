@@ -18,7 +18,7 @@
                             </div>
                             <div class="text-body-medium text-medium-emphasis mb-4">ระบบประเมินบุคลากร ๐ NTC Evaluation System</div>
                             <ClientOnly>
-                                <v-chip variant="elevated" color="white" class="mb-3">
+                                <v-chip variant="elevated" color="white" class="mb-3" size="x-large">
                                     <v-icon icon="mdi-circle" size="15" color="success" class="blink mx-1"></v-icon>
                                     <div class="text-title-large font-weight-bold mx-1">{{ time }}</div>
                                     <div class="text-body-medium text-medium-emphasis  mx-1">{{ date }}</div>
