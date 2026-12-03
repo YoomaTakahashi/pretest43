@@ -4,7 +4,7 @@
             <v-container>
                 <v-row justify="center" >
                     <v-col cols="12" md="12">
-                        <page-header title="เอกสารหรือคู่มือแบบประเมิน" subtitle="ออกเอกสารหรือคู่มือประกอบการประเมิน" icon="mdi-file-document"></page-header>
+                        <page-header title="ดำเนินการประเมิน" subtitle="เลือกผู้รับการประเมินแล้วทำการประเมิน  " icon="mdi-clipboard-edit" color="#007fff"></page-header>
                         <v-card rounded="xl" elevation="3" class="mt-3">
                             <div class="d-flex align-center ma-2">
                                 <v-icon icon="mdi-account-group" class="mx-1"></v-icon>
@@ -38,7 +38,7 @@
                                         </td>
                                     </tr>
                                     <tr>
-                                        <td colspan="12" class="text-center text-body-medium text-medium-emphasis" v-if="result.length">ไม่พบข้อมูล</td>
+                                        <td colspan="12" class="text-center text-body-medium text-medium-emphasis" v-if="result.length === 0">ไม่พบข้อมูล</td>
                                     </tr>
                                 </tbody>
                             </v-table>
@@ -52,7 +52,7 @@
 
 <script setup lang="ts">
 import axios from 'axios'
-import { api, staff } from '~/API/base'
+import { api, commit, staff } from '~/API/base'
 import PageHeader from '~/components/PageHeader.vue'
 
 
@@ -65,8 +65,8 @@ const token = import.meta.client ? localStorage.getItem('token'):null
 
 const fetch = async()=>{
     try {
-        const res = await axios.get(`${staff}/doc/show`,{headers:{Authorization:`Bearer ${token}`}})
-        dataResult.value = res.data
+        const res = await axios.get(`${commit}/show`,{headers:{Authorization:`Bearer ${token}`}})
+        result.value = res.data
     } catch (error) {
         console.error("Error get",error);
         
@@ -84,9 +84,9 @@ const formatDate = (dateStr:string)=>{
 
 
 
-const go = (id_eva:number) =>({
+const go = (id_eva:number)=>{
     navigateTo({path:`/Committee/Save_score/${id_eva}`})
-})
+}
 
 
 onMounted(fetch)
