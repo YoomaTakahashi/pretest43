@@ -18,9 +18,12 @@ app.use('/uploads',express.static(path.join(__dirname,'./uploads')))
 const profile = require('./routes/profile')
 app.use('/api/profile',profile)
 
+const auth = require('./routes/auth')
+app.use('/api/auth',auth)
 //------------------------------------------------------------------staff-api-------------------------------------------------------------------\\
 //------------------------------------------------------------------eva-api-------------------------------------------------------------------\\
 //------------------------------------------------------------------commit-api-------------------------------------------------------------------\\
+
 
 app.use((req,res)=> res.status(404).json({message:"Route Not Found"}))
 app.listen(3001,()=>{

@@ -8,6 +8,7 @@
                             <v-card-title>
                                 <center><v-img src="/img/logo.png" width="20%" class="mt-4"></v-img></center>
                                 <div class="text-center text-title-large font-weight-bold">สมัครสมาชิก</div>
+                                <div class="text-center text-title-large font-weight-bold">NTC Evaluation System</div>
                             </v-card-title>
                             <v-card-text>
                                 <v-form class="mt-3" @submit.prevent="saveMember">
@@ -40,7 +41,7 @@
                                     <v-row>
                                         <v-col cols="12" md="12">
                                             <center>
-                                                <v-btn class="text-center w-50 btn-style" color="error" type="submit" append-icon="mdi-arrow-right">สมัครสมาชิก</v-btn>
+                                                <v-btn class="text-center text-white w-50 btn-style" color="error" type="submit" append-icon="mdi-arrow-right">สมัครสมาชิก</v-btn>
                                             </center>
                                         </v-col>
                                     </v-row>
@@ -111,6 +112,7 @@ const saveMember = async()=>{
         alert('ดำเนินการสำเร็จ')
         navigateTo('/',{replace:true})
     } catch (error) {
+        console.error("Error regis",error);
         
     }
 }
