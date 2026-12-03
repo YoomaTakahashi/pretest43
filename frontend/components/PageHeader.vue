@@ -4,7 +4,7 @@
             <v-icon :icon="icon" size="40" class="me-4"></v-icon>
             <div>
                 <div class="text-headline-medium font-weight-bold">{{ title }}</div>
-                <div class="text-body-small" v-if="subtitle">{{ subtitle }}</div>
+                <div class="text-medium" v-if="subtitle">{{ subtitle }}</div>
             </div>
         </div>
     </v-card>
